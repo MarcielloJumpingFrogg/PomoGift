@@ -4,22 +4,22 @@ import type { Ref } from "vue";
 
 class Settings {
   theme: possibleThemes;
-  defaultPomodoroMinutes: Ref<number | number>;
+  defaultPomodoro: Ref<number | number>;
   constructor() {
     this.theme = "dark";
-    this.defaultPomodoroMinutes = ref(25);
+    this.defaultPomodoro= ref(25 * 60);
   }
 
   changeTheme(userTheme: possibleThemes) {
     this.theme = userTheme;
   }
 
-  getDefaultPomodoroMinutes() {
-    return this.defaultPomodoroMinutes.value;
+  getDefaultPomodoro() {
+    return this.defaultPomodoro.value;
   }
 
-  setDefaultPomodoroMinutes(minutes: number) {
-    this.defaultPomodoroMinutes.value = minutes;
+  setDefaultPomodoro(minutes: number) {
+    this.defaultPomodoro.value = minutes * 60;
   }
 }
 
