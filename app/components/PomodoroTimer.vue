@@ -8,23 +8,11 @@ class Timer {
   flagger: globalThis.Ref<number | number>;
 
   paused: globalThis.Ref<boolean | boolean>;
-  getPercentage: any;
-  previousPercentage: globalThis.Ref<number | number>;
 
   constructor() {
     this.seconds = ref(settings.getDefaultPomodoro());
     this.flagger = ref(0);
     this.paused = ref(true);
-    this.previousPercentage = ref(0);
-    this.getPercentage = computed(() => {
-		console.log("wtf: ", this.getPercentage.value)
-        this.previousPercentage.value = this.getPercentage.value;
-      const percentage =
-        ((100 * (settings.getDefaultPomodoro() - this.seconds.value)) / settings.getDefaultPomodoro())
-			console.log("Previous Percentage: ", this.previousPercentage.value)
-			console.log("Current Percentage: ", this.getPercentage.value)
-      return percentage;
-    });
   }
 
   toggleTimer() {
@@ -107,7 +95,13 @@ watch(defaultMinutes, () => {
   settings.setDefaultPomodoro(Math.floor(defaultMinutes.value));
 });
 
-watch(timer.getPercentage, () => {
+watch(timer.seconds, () => {
+  console.log("timer:", timer.seconds.value);
+  console.log("minutes:", defaultMinutes.value * 60);
+  console.log(
+    "Pecentage of circle done: ",
+    (( (defaultMinutes.value * 60) - timer.seconds.value ) / defaultMinutes.value) 
+  );
 });
 </script>
 
@@ -124,7 +118,7 @@ watch(timer.getPercentage, () => {
     <svg width="240" height="240" viewBox="0 0 120 120">
       <circle cx="60" cy="60" r="50" fill="none" stroke="#e5e7eb" stroke-width="10" />
       <circle
-        cx="60"
+        cx="60" 
         cy="60"
         r="50"
         fill="none"
@@ -132,15 +126,16 @@ watch(timer.getPercentage, () => {
         stroke-width="10"
         stroke-linecap="round"
         stroke-dasharray="314.16"
-				:stroke-dashoffset="`0`"
+        :stroke-dashoffset="`0`"
         transform="rotate(-90 60 60)"
       >
         <animate
           attributeName="stroke-dashoffset"
-          :from="314.15 - timer.previousPercentage.value * 3.1416"
-					:to="314.15 - timer.getPercentage.value * 3.1416"
-          dur="1.1s"
-					repeatCount= "indefinite";
+          to="0"
+          from="314.16"
+          :dur="defaultMinutes"
+          repeatCount="indefinite"
+          ;
         />
       </circle>
     </svg>
