@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { settings } from "~/functions/settings";
 const seconds = ref(0);
 const defaultPomodoroMinutes = ref(25);
 const minutes = ref(defaultPomodoroMinutes.value);
@@ -14,12 +15,9 @@ function resetTimer() {
 const flagger = ref(0);
 
 function toggleTimer() {
-  if (pause.value == true) {
-    pause.value = false;
-    timer();
-  } else {
-    pause.value = true;
-  }
+	pause.value = !pause.value
+	timer()
+  
 }
 
 function scaleMinute(minute: number, second: number): [number, number] {
@@ -47,6 +45,10 @@ async function timer() {
     });
   }
 }
+
+watch(defaultPomodoroMinutes, () => {
+  settings.setDefaultPomodoroMinutes(defaultPomodoroMinutes.value);
+});
 </script>
 
 <template>
