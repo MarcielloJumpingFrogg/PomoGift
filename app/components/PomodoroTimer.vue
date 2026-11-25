@@ -95,13 +95,9 @@ watch(defaultMinutes, () => {
   settings.setDefaultPomodoro(Math.floor(defaultMinutes.value));
 });
 
+const what = ref(0)
 watch(timer.seconds, () => {
-  console.log("timer:", timer.seconds.value);
-  console.log("minutes:", defaultMinutes.value * 60);
-  console.log(
-    "Pecentage of circle done: ",
-    (( (defaultMinutes.value * 60) - timer.seconds.value ) / defaultMinutes.value) 
-  );
+	what.value = ((defaultMinutes.value * 60 ) - timer.seconds.value) / (defaultMinutes.value * 60)
 });
 </script>
 
@@ -131,8 +127,8 @@ watch(timer.seconds, () => {
       >
         <animate
           attributeName="stroke-dashoffset"
-          to="0"
-          from="314.16"
+          :to="0"
+          :from="what"
           :dur="defaultMinutes"
           repeatCount="indefinite"
           ;
