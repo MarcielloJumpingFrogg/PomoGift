@@ -102,22 +102,18 @@ watch(timer.seconds, () => {
   what.value = (defaultMinutes.value * 60 - timer.seconds.value) / (defaultMinutes.value * 60);
 });
 
-watch(timer.seconds, async () => {
-  const currentAmountDone =
-    ((defaultMinutes.value * 60 - timer.seconds.value) / (defaultMinutes.value * 60)) * 360;
-  const difference = currentAmountDone - prevdegrees.value;
-  const dTime = 1 / difference;
-  console.log(dTime);
-  for (let i = 0; i < difference; i++) {
-    document.documentElement.style.setProperty("--angle", `${prevdegrees.value + i}deg`);
-    console.log("is it done: ", i);
-    await new Promise((r) => setTimeout(r, dTime));
-    await nextTick();
-  }
+const difference = ref(0);
+const numOfChanges = ref(100)
+watchEffect(() => {
+  const something =
+    ((defaultMinutes.value * 60 - timer.seconds.value) / (defaultMinutes.value * 60)) * 314.16;
+  const diff = something - prevdegrees.value;
+  prevdegrees.value = something;
+	difference.value = something + diff
+	numOfChanges.value++
 
-  prevdegrees.value = currentAmountDone;
-
-  console.log(currentAmountDone);
+	console.log("prevdegrees", prevdegrees.value)
+	console.log("difference", difference.value)
 });
 </script>
 
@@ -146,15 +142,15 @@ watch(timer.seconds, async () => {
         stroke-width="10"
         stroke-linecap="round"
         stroke-dasharray="314.16"
-        :stroke-dashoffset="`0`"
+				:stroke-dashoffset="314.16 - prevdegrees"
         transform="rotate(-90 60 60)"
       >
         <animate
           attributeName="stroke-dashoffset"
-          :to="what"
-          :from="what"
-          :dur="defaultMinutes"
-          repeatCount="indefinite"
+          :to="314.16 - difference"
+          :from="314.16 - prevdegrees"
+          :dur="1.2"
+          :repeatCount="numOfChanges"
           ;
         />
       </circle>
