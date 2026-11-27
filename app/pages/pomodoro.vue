@@ -6,5 +6,6 @@
 
 <template>
 	<h1>Pomodoro</h1>
+	<Settings />
 	<PomodoroTimer />
 </template>
