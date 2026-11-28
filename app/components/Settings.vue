@@ -1,18 +1,47 @@
 <script setup lang="ts">
-	import { settings } from '~/functions/settings';
-	import { timer } from './timer';
-	
-	const defaultMinutes = ref<number | number>(settings.getDefaultPomodoro() / 60)
-	watch(defaultMinutes, () => settings.setDefaultPomodoro(defaultMinutes.value))
+import { settings } from "~/functions/settings";
+import { timer } from "./timer";
+
+const defaultPomodoro = ref<number | number>(settings.getDefaultPomodoro() / 60);
+watch(defaultPomodoro, () => settings.setDefaultPomodoro(defaultPomodoro.value));
+
+const defaultSmallBreak = ref<number | number>(settings.getSmallBreak() / 60);
+watch(defaultSmallBreak, () => settings.setSmallBreak(defaultSmallBreak.value));
+
+const defaultLongBreak = ref<number | number>(settings.getLongBreak() / 60);
+watch(defaultLongBreak, () => settings.setLongBreak(defaultLongBreak.value));
 </script>
 
-
 <template>
-  <label for="PomodorMinutes">Minutes: </label>
-  <input
-    type="number"
-    v-model.lazy="defaultMinutes"
-    id="PomodorMinutes"
-    @keyup.prevent.enter="timer.resetTimer()"
-  />
+  <form>
+    <label for="PomodorMinutes">Pomodoro Duration</label>
+		<br>
+    <input
+      type="number"
+      v-model.lazy="defaultPomodoro"
+      id="PomodorMinutes"
+      @keyup.prevent.enter="timer.resetTimer()"
+    />
+
+		<br>
+    <label for="Small_break">Small Break Duration: </label>
+
+		<br>
+    <input
+      type="number"
+      v-model.lazy="defaultSmallBreak"
+      id="Small_break"
+      @keyup.prevent.enter="timer.resetTimer()"
+    />
+		<br>
+
+    <label for="Long_break">Long Break Duration: </label>
+		<br>
+    <input
+      type="number"
+      v-model.lazy="defaultLongBreak"
+      id="Long_break"
+      @keyup.prevent.enter="timer.resetTimer()"
+    />
+  </form>
 </template>

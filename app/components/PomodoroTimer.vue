@@ -16,11 +16,10 @@ watchEffect(() => {
   prevdegrees.value = something;
   difference.value = something + diff;
 });
+
 </script>
 
 <template>
-
-
   <div class="c100 p34 center">
     <svg width="240" height="240" viewBox="0 0 120 120">
       <circle cx="60" cy="60" r="50" fill="none" stroke="#e5e7eb" stroke-width="10" />

@@ -1,17 +1,19 @@
 import { settings } from "~/functions/settings";
+import { useHead } from "nuxt/app";
+import { endOfTimer } from "~/functions/endOfTimer";
 
 class Timer {
-  seconds: globalThis.Ref<number | number>;
-  flagger: globalThis.Ref<number | number>;
+  seconds: globalThis.Ref<number>;
+  flagger: globalThis.Ref<number>;
 
-  paused: globalThis.Ref<boolean | boolean>;
-  startingValue: globalThis.Ref<number | number>;
+  paused: globalThis.Ref<boolean>;
+  startingValue: globalThis.Ref<number>;
 
   constructor() {
-    this.seconds = ref<number | number>(settings.getDefaultPomodoro());
-    this.flagger = ref<number | number>(0);
-    this.paused = ref<boolean | boolean>(true);
-    this.startingValue = ref<number | number>(settings.getDefaultPomodoro());
+    this.seconds = ref<number>(settings.getCurrentUsedTimer());
+    this.flagger = ref<number>(0);
+    this.paused = ref<boolean>(true);
+    this.startingValue = ref<number>(settings.getCurrentUsedTimer());
   }
 
   toggleTimer() {
@@ -29,7 +31,7 @@ class Timer {
 
   resetTimer() {
     this.paused.value = true;
-    this.seconds.value = settings.getDefaultPomodoro();
+    this.seconds.value = settings.getCurrentUsedTimer();
     this.toggleTimer();
   }
 
@@ -44,13 +46,17 @@ class Timer {
     this.flagger.value += 1;
     let flag = this.flagger.value;
     while (this.checkTimer() && !this.paused.value && this.flagger.value == flag) {
-      await new Promise(async (r) => {
+      await new Promise((r) => {
         this.seconds.value -= 1;
+				useHead({
+					title: `${this.getTimer()} - Pomodoro`
+				})
         setTimeout(r, 1000);
       });
     }
     if (this.seconds.value == 0) {
       this.paused.value = true;
+			endOfTimer()
     }
   }
 
