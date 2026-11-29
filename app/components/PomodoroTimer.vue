@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { timer } from "./timer";
 
+const changeDefault = ref(timer.getStartingValue() / 60);
 const prevdegrees = ref(0);
 
-const changeDefault = ref(timer.getStartingValue() / 60);
 watch(changeDefault, () => {
   timer.setStartingValue(changeDefault.value);
 });

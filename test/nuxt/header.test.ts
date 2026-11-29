@@ -1,8 +1,8 @@
-import { expect, it } from 'vitest'
+import {  expect, it } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import appHeader from "../../app/components/AppHeader.vue"
 
-it('can also mount an app', async () => {
+it('It can mount the header', async () => {
   const component = await mountSuspended(appHeader )
   expect(component.html()).toMatchInlineSnapshot(
 		`
@@ -12,3 +12,5 @@ it('can also mount an app', async () => {
   `
 	)
 })
+
+

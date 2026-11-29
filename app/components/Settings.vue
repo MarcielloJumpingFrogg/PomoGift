@@ -14,12 +14,13 @@ watch(defaultLongBreak, () => settings.setLongBreak(defaultLongBreak.value));
 
 <template>
   <form>
-    <label for="PomodorMinutes">Pomodoro Duration</label>
+    <label for="PomodoroMinutes">Pomodoro Duration</label>
 		<br>
     <input
       type="number"
       v-model.lazy="defaultPomodoro"
-      id="PomodorMinutes"
+      id="PomodoroMinutes"
+			data-testid="pomodoroMinutesTestId"
       @keyup.prevent.enter="timer.resetTimer()"
     />
 
