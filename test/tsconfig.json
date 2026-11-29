@@ -1,0 +1,14 @@
+{
+  "extends": [
+		"../.nuxt/tsconfig.app.json",
+		"../.nuxt/tsconfig.server.json",
+		"../.nuxt/tsconfig.shared.json",
+		"../.nuxt/tsconfig.node.json"
+	],
+  "compilerOptions": {
+    "resolveJsonModule": true
+  },
+  "include": [
+    "./**/*"
+  ]
+}

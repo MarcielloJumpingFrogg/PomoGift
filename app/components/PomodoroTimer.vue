@@ -40,8 +40,8 @@ watchEffect(() => {
           :to="314.16 - difference"
           :from="314.16 - prevdegrees"
           :dur="1.2"
-          :repeatCount="0"
-          ;
+          :repeatCount="0" 
+
         />
       </circle>
     </svg>
