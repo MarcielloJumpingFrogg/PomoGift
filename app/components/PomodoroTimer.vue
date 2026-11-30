@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { timer } from "./timer";
+import { timer } from "../functions/timer";
 
 const changeDefault = ref(timer.getStartingValue() / 60);
 const prevdegrees = ref(0);

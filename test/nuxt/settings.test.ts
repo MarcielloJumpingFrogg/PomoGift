@@ -4,29 +4,16 @@ import { mount } from "@vue/test-utils";
 import { renderSuspended } from "@nuxt/test-utils/runtime";
 import { settings } from "~/functions/settings";
 
-vi.mock("../../app/functions/settings", async (importOriginal) => {
-  const original = importOriginal();
+vi.mock(import("../../app/functions/settings"), async (importOriginal) => {
+  const original = (await importOriginal()) as any;
+  const sett = new original.Settings();
   return {
-    settings: {
-      ...original,
-      getCurrentUsedTimer: vi.fn(() => {
-        return 600;
-      }),
-      getDefaultPomodoro: vi.fn(() => {
-        return 600;
-      }),
-      getSmallBreak: vi.fn(() => {
-        return 60;
-      }),
-      getLongBreak: vi.fn(() => {
-        return 120;
-      }),
-    },
+    ...original,
+    settings: sett,
   };
 });
 
 it("RenderIt", async () => {
-  console.log(settings);
   const renderedPage = await renderSuspended(Settings);
   expect(renderedPage.html()).toMatchInlineSnapshot(
     `
@@ -37,8 +24,16 @@ it("RenderIt", async () => {
   );
 });
 
-it("The value of the default pomodoro", async () => {
+
+it("The default value of the pomodoro", () => {
+  const wrapper1 = mount(Settings);
+  const input1 = wrapper1.get("#PomodoroMinutes") as any; // error in typescript: VueNode<Element> does not contain type value. and i cannot extend the VueNode Type
+  expect(input1.element.value).toBe("25");
+});
+
+it("Change the pomodoro timer", async () => {
+  settings.setDefaultPomodoro(10);
   const wrapper = mount(Settings);
   const input = wrapper.get("#PomodoroMinutes") as any; // error in typescript: VueNode<Element> does not contain type value. and i cannot extend the VueNode Type
-  expect(input.element.value).toBe("25");
+  expect(input.element.value).toBe("10");
 });

@@ -5,7 +5,7 @@ import type { Ref } from "vue";
 type pomodoroBehaviour = "stop" | "auto_break" | "keep_focus";
 type breakBehaviour = "stop" | "auto_focus" | "keep_break";
 
-class Settings {
+export class Settings {
   theme: possibleThemes;
   pomodoro: Ref<number | number>;
   pomodoroBehaviour: Ref<pomodoroBehaviour>;

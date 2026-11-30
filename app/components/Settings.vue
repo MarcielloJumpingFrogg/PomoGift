@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { settings } from "~/functions/settings";
-import { timer } from "./timer";
+import { timer } from "../functions/timer";
 
 const defaultPomodoro = ref<number | number>(settings.getDefaultPomodoro() / 60);
 watch(defaultPomodoro, () => settings.setDefaultPomodoro(defaultPomodoro.value));

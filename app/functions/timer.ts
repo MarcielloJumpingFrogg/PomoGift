@@ -10,8 +10,6 @@ class Timer {
   startingValue: globalThis.Ref<number>;
 
   constructor() {
-    const sett = settings;
-    console.log(sett.pomodoro);
     this.seconds = ref<number>(settings.getCurrentUsedTimer());
     this.flagger = ref<number>(0);
     this.paused = ref<boolean>(true);
