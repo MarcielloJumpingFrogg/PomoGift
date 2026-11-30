@@ -18,9 +18,10 @@ watch(defaultLongBreak, () => settings.setLongBreak(defaultLongBreak.value));
 		<br>
     <input
       type="number"
-      v-model.lazy="defaultPomodoro"
+      v-model="defaultPomodoro"
       id="PomodoroMinutes"
 			data-testid="pomodoroMinutesTestId"
+      name="PomodoroMinutes"
       @keyup.prevent.enter="timer.resetTimer()"
     />
 

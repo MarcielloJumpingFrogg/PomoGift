@@ -45,7 +45,7 @@ watchEffect(() => {
         />
       </circle>
     </svg>
-    <h1>{{ timer.getTimer() }}</h1>
+    <h1 data-testid="displayPomodoroMinutes">{{ timer.getTimer() }}</h1>
     <button @click.prevent="timer.toggleTimer()">Start</button>
   </div>
 </template>

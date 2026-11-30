@@ -10,6 +10,8 @@ class Timer {
   startingValue: globalThis.Ref<number>;
 
   constructor() {
+    const sett = settings;
+    console.log(sett.pomodoro);
     this.seconds = ref<number>(settings.getCurrentUsedTimer());
     this.flagger = ref<number>(0);
     this.paused = ref<boolean>(true);
@@ -32,7 +34,6 @@ class Timer {
   resetTimer() {
     this.paused.value = true;
     this.seconds.value = settings.getCurrentUsedTimer();
-    this.toggleTimer();
   }
 
   checkTimer() {
@@ -45,18 +46,22 @@ class Timer {
   async timer() {
     this.flagger.value += 1;
     let flag = this.flagger.value;
-    while (this.checkTimer() && !this.paused.value && this.flagger.value == flag) {
+    while (
+      this.checkTimer() &&
+      !this.paused.value &&
+      this.flagger.value == flag
+    ) {
       await new Promise((r) => {
         this.seconds.value -= 1;
-				useHead({
-					title: `${this.getTimer()} - Pomodoro`
-				})
+        useHead({
+          title: `${this.getTimer()} - Pomodoro`,
+        });
         setTimeout(r, 1000);
       });
     }
     if (this.seconds.value == 0) {
       this.paused.value = true;
-			endOfTimer()
+      endOfTimer();
     }
   }
 
@@ -95,10 +100,6 @@ class Timer {
 
   getStartingValue() {
     return this.startingValue.value;
-  }
-
-  setStartingValue(minutes: number) {
-    settings.setDefaultPomodoro(Math.floor(minutes));
   }
 }
 
