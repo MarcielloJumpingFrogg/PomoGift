@@ -1,53 +1,44 @@
 <script setup lang="ts">
+import { settings } from "~/functions/settings";
+import { timer } from "../functions/timer";
 
-const pomoSeconds = ref(0);
-const defaultPomoMinutes = ref(25);
-const pomoMinutes = ref(defaultPomoMinutes.value);
-const pause = ref(true);
+const changeDefault = ref(settings.get_defaultPomodoro());
+const prevdegrees = ref(0);
 
-function resetTimer() {
-  pomoMinutes.value = defaultPomoMinutes.value;
-  pomoSeconds.value = 0;
-	pause.value = true
-	toggleTimer()
-}
-
-function toggleTimer() {
-	pause.value = !pause.value
-}
-
-async function timer() {
-  while ((pomoSeconds.value > 0 || pomoMinutes.value > 0) && pause.value == false) {
-    if (pomoSeconds.value == 0) {
-      pomoMinutes.value -= 1;
-      pomoSeconds.value = 59;
-    } else if (pomoSeconds.value > 0) {
-      pomoSeconds.value--;
-    }
-    await new Promise((r) => setTimeout(r, 1000));
-  }
-  resetTimer();
-}
-
-
-onMounted(async () => {
-  watch(pause, async () => {
-    await timer();
-  });
+watch(changeDefault, () => {
+	settings.set_defaultPomodoro(changeDefault.value);
 });
+
+
+const prevDegreeComputed = computed(() => {return 314.16 - prevdegrees.value})
+watchEffect(() => {
+  const something =
+		((settings.get_defaultPomodoro() - timer.get_seconds()) / settings.get_defaultPomodoro()) * 314.16;
+  prevdegrees.value = something;
+});
+
 </script>
 
 <template>
-  <label for="PomodorMinutes">Minutes: </label>
-  <input
-    type="number"
-    v-model.lazy="defaultPomoMinutes"
-    id="PomodorMinutes"
-    @keyup.prevent.enter="resetTimer()"
-  />
+  <div class="c100 p34 center">
+    <svg width="240" height="240" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#e5e7eb" stroke-width="10" />
+      <circle
+        cx="60"
+        cy="60"
+        r="50"
+        fill="none"
+        stroke="#2563eb"
+        stroke-width="10"
+        stroke-linecap="round"
+        stroke-dasharray="314.16"
+        :stroke-dashoffset="prevDegreeComputed"
+        transform="rotate(-90 60 60)"
+      >
 
-  <div>
-		<h1>{{ pomoMinutes >= 0 ? String(pomoMinutes).padStart(2, "0") : "00" }}:{{ String(pomoSeconds).padStart(2, "0") }}</h1>
-    <button @click.prevent="resetTimer()">Start</button>
+      </circle>
+    </svg>
+    <h1 data-testid="displayPomodoroMinutes">{{ timer.getFormattedTimer() }}</h1>
+    <button @click.prevent="timer.toggleTimer()">Start</button>
   </div>
 </template>

@@ -1,4 +1,5 @@
 <template>
   <NuxtLink to="/"> Home </NuxtLink>
-  <NuxtLink to="/Pomodoro"> Pomodoro </NuxtLink>
+  <NuxtLink to="/pomodoro"> Pomodoro </NuxtLink>
+  <NuxtLink to="/about-us"> About Us </NuxtLink>
 </template>

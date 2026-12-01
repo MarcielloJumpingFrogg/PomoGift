@@ -7,11 +7,23 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+		"test": "vitest"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "nuxt": "^4.6.4",
+    "tailwindcss": "^4.3.5",
     "vue": "^3.5.45",
     "vue-router": "^5.4.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.4",
+    "@nuxt/test-utils": "^4.4.0",
+    "@testing-library/vue": "^8.1.0",
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
+    "playwright-core": "^1.65.1",
+    "vitest": "^5.1.2"
   }
 }
