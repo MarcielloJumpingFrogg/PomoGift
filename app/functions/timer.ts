@@ -1,6 +1,5 @@
-import { settings } from "~/functions/settings";
-import { useHead } from "nuxt/app";
-import { endOfTimer } from "~/functions/endOfTimer";
+import { settings } from "./settings";
+import { endOfTimer } from "./endOfTimer";
 
 class Timer {
   seconds: globalThis.Ref<number>;
@@ -17,31 +16,26 @@ class Timer {
   }
 
   toggleTimer() {
-    if (this.seconds.value == 0) {
-      this.paused.value = true;
-      this.resetTimer();
-    }
     if (this.paused.value) {
       this.paused.value = false;
-      this.timer();
+      this.startTimer();
     } else {
       this.paused.value = true;
     }
   }
 
   resetTimer() {
-    this.paused.value = true;
     this.seconds.value = settings.getCurrentUsedTimer();
   }
 
-  checkTimer() {
+  private checkTimer() {
     if (this.seconds.value > 0) {
       return true;
     }
     return false;
   }
 
-  async timer() {
+	private async startTimer() {
     this.flagger.value += 1;
     let flag = this.flagger.value;
     while (
@@ -51,14 +45,10 @@ class Timer {
     ) {
       await new Promise((r) => {
         this.seconds.value -= 1;
-        useHead({
-          title: `${this.getTimer()} - Pomodoro`,
-        });
         setTimeout(r, 1000);
       });
     }
     if (this.seconds.value == 0) {
-      this.paused.value = true;
       endOfTimer();
     }
   }
@@ -91,7 +81,7 @@ class Timer {
     }
   }
 
-  getTimer() {
+  getFormattedTimer() {
     const formattedTimer = `${this.getHours()}${this.getMinutes()}${this.getRemainingSeconds()}`;
     return formattedTimer;
   }
@@ -102,3 +92,4 @@ class Timer {
 }
 
 export const timer = Object.freeze(new Timer());
+console.log(timer.getFormattedTimer())

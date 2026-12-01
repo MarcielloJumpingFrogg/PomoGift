@@ -14,6 +14,4 @@ export default defineNuxtConfig({
     port: 8000,
   },
 
-
-
 });

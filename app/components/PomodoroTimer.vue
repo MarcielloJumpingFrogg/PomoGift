@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import { settings } from "~/functions/settings";
 import { timer } from "../functions/timer";
 
 const changeDefault = ref(timer.getStartingValue() / 60);
 const prevdegrees = ref(0);
 
 watch(changeDefault, () => {
-  timer.setStartingValue(changeDefault.value);
+	settings.setDefaultPomodoro(changeDefault.value);
 });
 
 const difference = ref(0);
@@ -45,7 +46,7 @@ watchEffect(() => {
         />
       </circle>
     </svg>
-    <h1 data-testid="displayPomodoroMinutes">{{ timer.getTimer() }}</h1>
+    <h1 data-testid="displayPomodoroMinutes">{{ timer.getFormattedTimer() }}</h1>
     <button @click.prevent="timer.toggleTimer()">Start</button>
   </div>
 </template>

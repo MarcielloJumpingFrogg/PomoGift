@@ -1,75 +1,31 @@
-# Nuxt Minimal Starter
+# Pomodoro But Cool
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+This is a pomodoro timer made to be fully open source with all the optionals
+that someone might enjoy
 
-## Setup
+## The Goal
 
-Make sure to install dependencies:
+Making it free, if that's not possible because i'm poor to docker it
+and allow anyone to run it locally
 
-```bash
-# npm
-npm install
 
-# pnpm
-pnpm install
+## The Tech
 
-# yarn
-yarn install
+- NuxtJs For the fullstack 
+- Vue on the front-end
+- Not much else for now
 
-# bun
-bun install
-```
 
-## Development Server
+## Journal
 
-Start the development server on `http://localhost:3000`:
 
-```bash
-# npm
-npm run dev
+## ToDo
 
-# pnpm
-pnpm dev
+- [ ] Adding back the header changing with the timer
+- [ ] Make the svg for the timer behave properly
+- [ ] LocalStorage
 
-# yarn
-yarn dev
 
-# bun
-bun run dev
-```
+## Stuff Learned
 
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+- Testing ui is annoying but necessary
