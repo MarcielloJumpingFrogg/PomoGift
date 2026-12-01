@@ -2,14 +2,14 @@
 import { settings } from "~/functions/settings";
 import { timer } from "../functions/timer";
 
-const defaultPomodoro = ref<number | number>(settings.getDefaultPomodoro() / 60);
-watch(defaultPomodoro, () => settings.setDefaultPomodoro(defaultPomodoro.value));
+const defaultPomodoro = ref<number | number>(settings.get_defaultPomodoro() / 60);
+watch(defaultPomodoro, () => settings.set_defaultPomodoro(defaultPomodoro.value));
 
-const defaultSmallBreak = ref<number | number>(settings.getSmallBreak() / 60);
-watch(defaultSmallBreak, () => settings.setSmallBreak(defaultSmallBreak.value));
+const defaultSmallBreak = ref<number | number>(settings.get_smallBreak() / 60);
+watch(defaultSmallBreak, () => settings.set_smallBreak(defaultSmallBreak.value));
 
-const defaultLongBreak = ref<number | number>(settings.getLongBreak() / 60);
-watch(defaultLongBreak, () => settings.setLongBreak(defaultLongBreak.value));
+const defaultLongBreak = ref<number | number>(settings.get_longBreak() / 60);
+watch(defaultLongBreak, () => settings.set_longBreak(defaultLongBreak.value));
 </script>
 
 <template>

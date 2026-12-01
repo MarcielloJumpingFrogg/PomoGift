@@ -2,7 +2,7 @@
 import { settings } from "~/functions/settings";
 import { timer } from "../functions/timer";
 
-const changeDefault = ref(settings.defaultPomodoro);
+const changeDefault = ref(settings.get_defaultPomodoro());
 const prevdegrees = ref(0);
 
 watch(changeDefault, () => {
@@ -13,7 +13,7 @@ watch(changeDefault, () => {
 const prevDegreeComputed = computed(() => {return 314.16 - prevdegrees.value})
 watchEffect(() => {
   const something =
-		((settings.get_defaultPomodoro() - timer.seconds.value) / settings.get_defaultPomodoro()) * 314.16;
+		((settings.get_defaultPomodoro() - timer.get_seconds()) / settings.get_defaultPomodoro()) * 314.16;
   prevdegrees.value = something;
 });
 
