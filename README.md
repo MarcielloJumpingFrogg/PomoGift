@@ -24,6 +24,7 @@ and allow anyone to run it locally
 - [ ] Adding back the header changing with the timer
 - [ ] Make the svg for the timer behave properly
 - [ ] LocalStorage
+- [ ] Settings change only in the right moment. Not reactively
 
 
 ## Stuff Learned

@@ -5,9 +5,6 @@ import { render, screen } from '@testing-library/vue';
 vi.mock('../../app/functions/timer', () => {
   return {
     timer: {
-      getStartingValue: vi.fn(() => {
-        return 10;
-      }),
       seconds: 25,
       getTimer: vi.fn(() => {
         return 10;

@@ -2,20 +2,19 @@
 import { settings } from "~/functions/settings";
 import { timer } from "../functions/timer";
 
-const changeDefault = ref(timer.getStartingValue() / 60);
+const changeDefault = ref(settings.defaultPomodoro);
 const prevdegrees = ref(0);
 
 watch(changeDefault, () => {
-	settings.setDefaultPomodoro(changeDefault.value);
+	settings.set_defaultPomodoro(changeDefault.value);
 });
 
-const difference = ref(0);
+
+const prevDegreeComputed = computed(() => {return 314.16 - prevdegrees.value})
 watchEffect(() => {
   const something =
-    ((timer.getStartingValue() - timer.seconds.value) / timer.getStartingValue()) * 314.16;
-  const diff = something - prevdegrees.value;
+		((settings.get_defaultPomodoro() - timer.seconds.value) / settings.get_defaultPomodoro()) * 314.16;
   prevdegrees.value = something;
-  difference.value = something + diff;
 });
 
 </script>
@@ -33,17 +32,10 @@ watchEffect(() => {
         stroke-width="10"
         stroke-linecap="round"
         stroke-dasharray="314.16"
-        :stroke-dashoffset="314.16 - prevdegrees"
+        :stroke-dashoffset="prevDegreeComputed"
         transform="rotate(-90 60 60)"
       >
-        <animate
-          attributeName="stroke-dashoffset"
-          :to="314.16 - difference"
-          :from="314.16 - prevdegrees"
-          :dur="1.2"
-          :repeatCount="0" 
 
-        />
       </circle>
     </svg>
     <h1 data-testid="displayPomodoroMinutes">{{ timer.getFormattedTimer() }}</h1>
