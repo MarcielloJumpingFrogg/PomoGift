@@ -27,7 +27,7 @@ function toggleTimer() {
     } else {
         clockColor.value = 'hsl(0, 95%, 50%)';
     }
-	timer.toggleTimer();
+    timer.toggleTimer();
 }
 </script>
 
@@ -70,7 +70,10 @@ function toggleTimer() {
                 <div
                     class="flex justify-center items-center h-full w-full flex-col"
                 >
-                    <h1 data-testid="displayPomodoroMinutes" class="text-2xl">
+                    <h1
+                        data-testid="displayPomodoroMinutes"
+                        :style="`font-size:${findFontSize()}px`"
+                    >
                         {{ timer.getFormattedTimer() }}
                     </h1>
                 </div>
@@ -79,3 +82,14 @@ function toggleTimer() {
         <button @click.prevent="toggleTimer()">Start</button>
     </div>
 </template>
+
+<script lang="ts">
+function findFontSize() {
+	//esimated width of the circle based on the initial value
+    const width = 150; 
+	//TODO: Need to change it so it is dynamic for when the circle can change size
+    const numInTimer = timer.getFormattedTimer().length;
+    const perLetter = 150 / numInTimer;
+    return perLetter;
+}
+</script>
