@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 describe("Check setting's functionality: ", () => {
   it('Set Pomodoro', () => {
     settings.set_defaultPomodoro(10);
-    expect(settings.get_defaultPomodoro).toBe(600);
+    expect(settings.get_defaultPomodoro()).toBe(600);
   });
 
   it('Set Small break', () => {

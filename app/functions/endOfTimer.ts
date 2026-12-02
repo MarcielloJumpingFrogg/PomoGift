@@ -1,14 +1,13 @@
 import type { timerBehaviour } from '~/types/sessions';
 import { session } from './sessions';
+import { timer } from './timer';
 
-export function endOfTimer() {
-  const currentBehaviour: timerBehaviour = session.get_currentTimerBehaviour();
-
-  if (currentBehaviour == 'stop') {
-    session.nextSession();
-  } else if (currentBehaviour == 'keep_current') {
-		console.log('keep_current')
-  } else if( currentBehaviour == 'auto_next') {
-		console.log('auto_next')
+export function endOfTimer(currentBehaviourForTimer: timerBehaviour) {
+	if(currentBehaviourForTimer == 'stop') {
+		session.increaseDoneSessions()
+		timer.resetTimer()
+	} else if(currentBehaviourForTimer == 'auto_next') {
+		session.nextSession()
 	}
+	
 }

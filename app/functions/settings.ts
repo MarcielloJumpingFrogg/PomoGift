@@ -11,7 +11,6 @@ export class Settings {
   #Small_break: Ref<number>;
   #Long_break: Ref<number>;
   #numberOfSessions: Ref<number>;
-  #currentActivity: Ref<possible_timers>;
 
   constructor() {
     this.#theme = 'dark';
@@ -21,7 +20,6 @@ export class Settings {
     this.#numberOfSessions = ref(4);
     this.#pomodoroBehaviour = ref<timerBehaviour>('stop');
     this.#breakBehaviour = ref<timerBehaviour>('stop');
-    this.#currentActivity = ref<possible_timers>('pomodoro');
   }
 
    set_theme(userTheme: possibleThemes) {
@@ -79,8 +77,8 @@ export class Settings {
     return this.#breakBehaviour.value;
   }
 
-  get_currentUsedTimer(): number {
-    switch (this.#currentActivity.value) {
+  get_currentUsedTimer(currentActivity: possible_timers): number {
+    switch (currentActivity) {
       case 'pomodoro':
         return this.#pomodoro.value;
       case 'small_break':
@@ -88,7 +86,7 @@ export class Settings {
       case 'long_break':
         return this.#Long_break.value;
       default:
-        const unhandledCase: never = this.#currentActivity.value;
+        const unhandledCase: never = currentActivity
         console.error('Unhandled case: ', unhandledCase);
         return 0;
     }
@@ -106,9 +104,6 @@ export class Settings {
     }
   }
 
-  get_currentActivity() {
-    return this.#currentActivity.value;
-  }
 }
 
 const settings = Object.freeze(new Settings());

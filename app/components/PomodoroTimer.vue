@@ -1,44 +1,81 @@
 <script setup lang="ts">
-import { settings } from "~/functions/settings";
-import { timer } from "../functions/timer";
+import { settings } from '~/functions/settings';
+import { timer } from '../functions/timer';
 
 const changeDefault = ref(settings.get_defaultPomodoro());
 const prevdegrees = ref(0);
 
 watch(changeDefault, () => {
-	settings.set_defaultPomodoro(changeDefault.value);
+    settings.set_defaultPomodoro(changeDefault.value);
 });
 
-
-const prevDegreeComputed = computed(() => {return 314.16 - prevdegrees.value})
+const prevDegreeComputed = computed(() => {
+    return 314.16 - prevdegrees.value;
+});
 watchEffect(() => {
-  const something =
-		((settings.get_defaultPomodoro() - timer.get_seconds()) / settings.get_defaultPomodoro()) * 314.16;
-  prevdegrees.value = something;
+    const something =
+        ((settings.get_defaultPomodoro() - timer.get_seconds()) /
+            settings.get_defaultPomodoro()) *
+        314.16;
+    prevdegrees.value = something;
 });
 
+const clockColor = ref('hsl(0, 0, 0)');
+function toggleTimer() {
+    if (timer.isPaused()) {
+        clockColor.value = 'hsl(220, 100%, 50%)';
+    } else {
+        clockColor.value = 'hsl(0, 95%, 50%)';
+    }
+	timer.toggleTimer();
+}
 </script>
 
 <template>
-  <div class="c100 p34 center">
-    <svg width="240" height="240" viewBox="0 0 120 120">
-      <circle cx="60" cy="60" r="50" fill="none" stroke="#e5e7eb" stroke-width="10" />
-      <circle
-        cx="60"
-        cy="60"
-        r="50"
-        fill="none"
-        stroke="#2563eb"
-        stroke-width="10"
-        stroke-linecap="round"
-        stroke-dasharray="314.16"
-        :stroke-dashoffset="prevDegreeComputed"
-        transform="rotate(-90 60 60)"
-      >
-
-      </circle>
-    </svg>
-    <h1 data-testid="displayPomodoroMinutes">{{ timer.getFormattedTimer() }}</h1>
-    <button @click.prevent="timer.toggleTimer()">Start</button>
-  </div>
+    <div class="c100 p34 center">
+        <svg
+            width="240"
+            height="240"
+            viewBox="0 0 120 120"
+            @click="toggleTimer()"
+        >
+            <g>
+                <circle
+                    cx="60"
+                    cy="60"
+                    r="50"
+                    fill="none"
+                    stroke="#e5e7eb"
+                    stroke-width="10"
+                />
+                <circle
+                    cx="60"
+                    cy="60"
+                    r="50"
+                    fill="none"
+                    :stroke="clockColor"
+                    stroke-width="10"
+                    stroke-linecap="round"
+                    stroke-dasharray="314.16"
+                    :stroke-dashoffset="prevDegreeComputed"
+                    transform="rotate(-90 60 60)"
+                />
+            </g>
+            <foreignObject
+                width="100%"
+                height="100%"
+                dominant-baseline="middle"
+                text-anchor="middle"
+            >
+                <div
+                    class="flex justify-center items-center h-full w-full flex-col"
+                >
+                    <h1 data-testid="displayPomodoroMinutes" class="text-2xl">
+                        {{ timer.getFormattedTimer() }}
+                    </h1>
+                </div>
+            </foreignObject>
+        </svg>
+        <button @click.prevent="toggleTimer()">Start</button>
+    </div>
 </template>

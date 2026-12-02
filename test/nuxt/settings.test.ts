@@ -4,14 +4,14 @@ import { mount } from "@vue/test-utils";
 import { renderSuspended } from "@nuxt/test-utils/runtime";
 import { settings } from "~/functions/settings";
 
-vi.mock(import("../../app/functions/settings"), async (importOriginal) => {
-  const original = (await importOriginal()) as any;
-  const sett = new original.Settings();
-  return {
-    ...original,
-    settings: sett,
-  };
-});
+// vi.mock(import("../../app/functions/settings"), async (importOriginal) => {
+//   const original = (await importOriginal()) as any;
+//   const sett = new original.Settings();
+//   return {
+//     ...original,
+//     settings: sett,
+//   };
+// });
 
 it("RenderIt", async () => {
   const renderedPage = await renderSuspended(Settings);
@@ -32,7 +32,7 @@ it("The default value of the pomodoro", () => {
 });
 
 it("Change the pomodoro timer", async () => {
-  settings.setDefaultPomodoro(10);
+  settings.set_defaultPomodoro(10);
   const wrapper = mount(Settings);
   const input = wrapper.get("#PomodoroMinutes") as any; // error in typescript: VueNode<Element> does not contain type value. and i cannot extend the VueNode Type
   expect(input.element.value).toBe("10");

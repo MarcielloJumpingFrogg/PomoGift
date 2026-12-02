@@ -5,10 +5,15 @@ import { render, screen } from '@testing-library/vue';
 vi.mock('../../app/functions/timer', () => {
   return {
     timer: {
-      seconds: 25,
       getTimer: vi.fn(() => {
         return 10;
       }),
+	  get_seconds:  vi.fn(() => {
+		  return 10
+	  }),
+	  getFormattedTimer: vi.fn (() => {
+		  return "10:00"
+	  })
     },
   };
 });
@@ -16,6 +21,5 @@ vi.mock('../../app/functions/timer', () => {
 it('Should render the timer with a different value', () => {
   render(PomodoroTimer);
   const pomodoro = screen.getByTestId('displayPomodoroMinutes');
-  console.log(pomodoro.getHTML());
-  expect(pomodoro.getHTML()).toBe('10');
+  expect(pomodoro.getHTML()).toBe('10:00');
 });
