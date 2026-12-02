@@ -30,7 +30,7 @@ describe("Mounting App in suspended mode", () => {
             </g>
             <foreignObject width="100%" height="100%" dominant-baseline="middle" text-anchor="middle">
               <div class="flex justify-center items-center h-full w-full flex-col">
-                <h1 data-testid="displayPomodoroMinutes" class="text-2xl">25:00</h1>
+                <h1 data-testid="displayPomodoroMinutes" style="font-size: 30px;">25:00</h1>
               </div>
             </foreignObject>
           </svg><button>Start</button></div>
