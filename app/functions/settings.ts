@@ -77,6 +77,7 @@ export class Settings {
     return this.#breakBehaviour.value;
   }
 
+  //TODO: Maybe change this function into it's own module
   get_currentUsedTimer(currentActivity: possible_timers): number {
     switch (currentActivity) {
       case 'pomodoro':

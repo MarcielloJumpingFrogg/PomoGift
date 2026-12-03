@@ -2,6 +2,7 @@ import { settings } from './settings';
 import { endOfTimer } from './endOfTimer';
 import { session } from './sessions';
 import type { possible_timers, timerBehaviour } from '~/types/sessions';
+import { getCurrentTimerBehaviour } from './getCurrentTimerBehaviour';
 
 class Timer {
     #seconds: globalThis.Ref<number>;
@@ -13,7 +14,7 @@ class Timer {
 
     constructor() {
         this.#currentTimer = session.get_currentTimer();
-        this.#currentBehaviourForTimer = session.get_currentTimerBehaviour();
+        this.#currentBehaviourForTimer = getCurrentTimerBehaviour()
         this.#initialTimer = ref<number>(
             settings.get_currentUsedTimer(this.#currentTimer),
         );
@@ -23,11 +24,16 @@ class Timer {
         this.#paused = ref<boolean>(true);
     }
 
+	updateCurrentBehaviourForTimer() {
+		this.#currentBehaviourForTimer = getCurrentTimerBehaviour()
+	}
+
     get_seconds() {
         return this.#seconds.value;
     }
 
     toggleTimer() {
+		this.updateCurrentBehaviourForTimer()
         if (this.#paused.value) {
             this.#paused.value = false;
             this.startTimer();
@@ -64,6 +70,7 @@ class Timer {
                 setTimeout(r, 1000);
             });
         }
+		this.updateCurrentBehaviourForTimer()
         if (this.#seconds.value == 0) {
             endOfTimer(this.#currentBehaviourForTimer);
         }

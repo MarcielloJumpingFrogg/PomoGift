@@ -1,26 +1,11 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { timer } from '../../app/functions/timer';
 import type { timerBehaviour } from '../../app/types/sessions';
 import { settings } from '../../app/functions/settings';
-import { session } from '../../app/functions/sessions';
 
 const second = 1000;
 const minute = second * 60;
 
-// let behaviour = vi.hoisted(() => {
-//     const behaviour = new (class {
-//         behaviour: timerBehaviour;
-//         constructor() {
-//             this.behaviour = 'stop';
-//         }
-//
-//         changeBehaviour(newBehaviour: timerBehaviour) {
-// 			console.log('changed behaviour: ', newBehaviour)
-//             this.behaviour = newBehaviour;
-//         }
-//     })();
-//     return behaviour;
-// });
 
 const behaviour = vi.hoisted(() => ({
     current: 'stop' as timerBehaviour,
@@ -81,16 +66,10 @@ describe('Check Cycle behaviour', () => {
 
         expect(timer.getFormattedTimer()).toBe('00:59');
 
-        await vi.advanceTimersByTimeAsync(100000);
-		// BUG: some weird shit, settings does change, however, the timer doesnt
-		// i suppose it's because i never told it to actually update when 
-		// the settings change
-		// nvm, even worse, the timer does not change based on the 
-		// settings, but on the session
-		console.log('stop:?',timer.get_currentBehaviourForTimer())
-		console.log('sess: ', session.get_currentTimerBehaviour())
-		console.log('sesstimer: ', session.get_currentTimer())
-
+        await vi.advanceTimersByTimeAsync(minute * 2);
+		expect(timer.getFormattedTimer()).toBe('+01:01');
+        await vi.advanceTimersByTimeAsync(minute * 10);
+		expect(timer.getFormattedTimer()).toBe('+11:01');
 
         timer.toggleTimer();
 
@@ -99,7 +78,6 @@ describe('Check Cycle behaviour', () => {
 
         // The last tick still takes one second even if it is at 0
 
-        expect(timer.getFormattedTimer()).toBe(10);
     });
     it('If Pomodoro behaviour is auto_next, Switch to small break');
 

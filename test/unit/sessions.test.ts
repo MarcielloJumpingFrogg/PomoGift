@@ -13,7 +13,6 @@ import { describe, expect, it, vi } from 'vitest';
 
 describe('Session with all PomodoroBehaviours', () => {
     it('Session with Pomodoro:stop', () => {
-		expect(1).toBe(1)
-        console.log('\u001B[33m\u001B[40mNEED TO CHECK SOMETHING \u001B[0m');
+		console.log('\u001B[33m\u001B[40mNEED TO CHECK SOMETHING \u001B[0m');
     });
 });

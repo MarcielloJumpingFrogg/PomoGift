@@ -9,6 +9,5 @@ export function endOfTimer(currentBehaviourForTimer: timerBehaviour) {
 	} else if(currentBehaviourForTimer == 'auto_next') {
 		session.nextSession()
 	}
-	console.log('wtf')
 	
 }
