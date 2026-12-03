@@ -48,6 +48,7 @@ class Timer {
     }
 
     private checkTimer() {
+		this.updateCurrentBehaviourForTimer()
         if (
             this.#seconds.value > 0 ||
             this.#currentBehaviourForTimer === 'keep_current'
@@ -70,7 +71,6 @@ class Timer {
                 setTimeout(r, 1000);
             });
         }
-		this.updateCurrentBehaviourForTimer()
         if (this.#seconds.value == 0) {
             endOfTimer(this.#currentBehaviourForTimer);
         }

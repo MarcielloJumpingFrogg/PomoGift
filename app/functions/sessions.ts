@@ -43,6 +43,7 @@ class Sessions {
     }
 
     nextBreak() {
+		//TODO: need to make it repeat for bigger numbers
         if (this.#goalNumberSessions <= this.#sessionsDone.value) {
             this.longBreak();
         }

@@ -18,6 +18,9 @@ and allow anyone to run it locally
 
 ## Journal
 
+- 3/12/26 
+    - cleaned up the sessions file, and removed duplication
+
 
 ## ToDo
 
@@ -25,6 +28,7 @@ and allow anyone to run it locally
 - [ ] Make the svg for the timer behave properly
 - [ ] LocalStorage
 - [ ] Settings change only in the right moment. Not reactively
+- [ ] Add Ui for various behaviours of the timers 
 
 
 ## Stuff Learned
