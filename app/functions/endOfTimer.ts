@@ -8,6 +8,7 @@ export function endOfTimer(currentBehaviourForTimer: timerBehaviour) {
 		session.nextSession()
 		timer.resetTimer()
 	} else if(currentBehaviourForTimer == 'auto_next') {
+		session.increaseDoneSessions()
 		session.nextSession()
 		timer.toggleTimer()
 	}

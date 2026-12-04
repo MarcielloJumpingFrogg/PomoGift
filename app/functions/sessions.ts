@@ -42,10 +42,15 @@ class Sessions {
 
     nextBreak(): void {
         //TODO: need to make it repeat for bigger numbers
+		const _setNumSess = settings.get_numberOfSessions()
+		const _sessDone = this.#sessionsDone.value
         if (settings.get_numberOfSessions() <= this.#sessionsDone.value) {
             this.longBreak();
+			return
         }
         this.smallBreak();
+		return
+
     }
 
     get_currentDoneSessions(): number {
@@ -60,7 +65,6 @@ class Sessions {
     nextSession(): void {
         switch (this.#currentTimer.value) {
             case 'pomodoro':
-                this.increaseDoneSessions();
                 this.nextBreak();
                 break;
             case 'small_break':
