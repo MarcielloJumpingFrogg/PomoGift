@@ -15,6 +15,9 @@ const behaviour = vi.hoisted(() => ({
         behaviour.currentTimer = newTimer;
     }),
     numberOfSessions: 4,
+    pomodoroDuration: 60 * 10,
+    smallBreakDuration: 60 * 5,
+    longBreakDuration: 60 * 8,
 }));
 
 vi.mock('../../app/functions/settings', () => {
@@ -22,13 +25,13 @@ vi.mock('../../app/functions/settings', () => {
         settings: {
             get_currentUsedTimer: vi.fn((currentActivity: possible_timers) => {
                 if (currentActivity == 'pomodoro') {
-                    return 60 * 10;
+                    return behaviour.pomodoroDuration;
                 }
                 if (currentActivity == 'small_break') {
-                    return 60 * 5;
+                    return behaviour.smallBreakDuration;
                 }
                 if (currentActivity == 'long_break') {
-                    return 60 * 8;
+                    return behaviour.longBreakDuration;
                 }
             }), //10 minutes
             get_pomodoroBehaviour: vi.fn(() => {
@@ -56,11 +59,13 @@ vi.mock('../../app/functions/settings', () => {
 describe('Check Cycle behaviour', () => {
     afterEach(() => {
         vi.resetAllMocks();
+        session.pomodoro();
+        timer.resetTimer();
     });
-    it('If Pomodoro behaviour is stop, reset the timer and stop', async () => {
+    it('If Pomodoro behaviour is stop, go to the next timer and then stop', async () => {
         vi.useFakeTimers();
 
-        expect(timer.get_seconds()).toBe(60 * 10);
+        expect(timer.get_seconds()).toBe(behaviour.pomodoroDuration);
         timer.toggleTimer();
 
         await vi.advanceTimersByTimeAsync(minute * 9);
@@ -72,13 +77,16 @@ describe('Check Cycle behaviour', () => {
         // The last tick still takes one second even if it is at 0
         await vi.advanceTimersByTimeAsync(second * 60);
 
-        expect(timer.get_seconds()).toBe(60 * 10);
+        expect(session.get_currentTimer()).toBe('small_break');
+
+        expect(timer.get_seconds()).toBe(behaviour.smallBreakDuration);
     });
     it('If Pomodoro behaviour is continue, Keep increasing the timer', async () => {
         vi.useFakeTimers();
 
+        expect(session.get_currentTimer()).toBe('pomodoro');
         settings.set_pomodoroBehaviour('keep_current');
-        expect(timer.get_seconds()).toBe(60 * 10);
+        expect(timer.get_seconds()).toBe(behaviour.pomodoroDuration);
         timer.toggleTimer();
 
         await vi.advanceTimersByTimeAsync(minute * 9);
@@ -100,7 +108,7 @@ describe('Check Cycle behaviour', () => {
         vi.useFakeTimers();
 
         settings.set_pomodoroBehaviour('auto_next' as timerBehaviour);
-        expect(timer.get_seconds()).toBe(60 * 10);
+        expect(timer.get_seconds()).toBe(behaviour.pomodoroDuration);
         timer.toggleTimer();
 
         await vi.advanceTimersByTimeAsync(minute * 10);
@@ -108,10 +116,11 @@ describe('Check Cycle behaviour', () => {
         expect(session.get_currentTimer()).toBe(
             'small_break' as possible_timers,
         );
-        expect(settings.get_currentUsedTimer('small_break')).toBe(300);
-        expect(timer.get_seconds()).toBe(300);
-
-        timer.toggleTimer();
+        expect(settings.get_currentUsedTimer('small_break')).toBe(
+            behaviour.smallBreakDuration,
+        );
+        // 59 because it starts immediately
+        expect(timer.getFormattedTimer()).toBe('04:59');
     });
 
     it('If Break behaviour is stop, reset timer and stop', async () => {
@@ -119,17 +128,15 @@ describe('Check Cycle behaviour', () => {
 
         session.smallBreak();
         settings.set_breakBehaviour('stop' as timerBehaviour);
-        expect(timer.get_seconds()).toBe(60 * 5);
+        expect(timer.get_seconds()).toBe(behaviour.smallBreakDuration);
         timer.toggleTimer();
 
         await vi.advanceTimersByTimeAsync(minute * 4);
         expect(timer.get_seconds()).toBe(59);
         await vi.advanceTimersByTimeAsync(minute * 1);
 
-        expect(session.get_currentTimer()).toBe(
-            'small_break' as possible_timers,
-        );
-        expect(timer.get_seconds()).toBe(300);
+        expect(session.get_currentTimer()).toBe('pomodoro' as possible_timers);
+        expect(timer.get_seconds()).toBe(behaviour.pomodoroDuration);
     });
     it('If Break behaviour is keep_current, continue keep increasing the timer', async () => {
         vi.useFakeTimers();
@@ -161,32 +168,46 @@ describe('Check Cycle behaviour', () => {
         await vi.advanceTimersByTimeAsync(minute * 5);
 
         expect(session.get_currentTimer()).toBe('pomodoro' as possible_timers);
-        expect(timer.getFormattedTimer()).toBe('10:00');
+        // 59 because it is starting immediately, and removing a second
+        expect(timer.getFormattedTimer()).toBe('09:59');
     });
 
     it('If reached goal sessions switch to long break', async () => {
         settings.set_numberOfSessions(2);
 
+		session.reset_currentDoneSessions()
+
         vi.useFakeTimers();
 
+
+		console.log('sessions get_sessionsDone: ', session.get_currentDoneSessions())
         settings.set_breakBehaviour('stop');
         settings.set_pomodoroBehaviour('stop');
 
-        expect(timer.get_seconds()).toBe(60 * 10);
+        expect(session.get_currentTimer()).toBe('pomodoro');
+        expect(timer.get_seconds()).toBe(behaviour.pomodoroDuration);
+        timer.toggleTimer();
         await vi.advanceTimersByTimeAsync(minute * 10);
 
-        expect(timer.get_seconds()).toBe(60 * 5);
+		console.log('sessions get_sessionsDone: ', session.get_currentDoneSessions())
+        expect(session.get_currentTimer()).toBe('small_break');
+        expect(timer.get_seconds()).toBe(behaviour.smallBreakDuration);
+        timer.toggleTimer();
         await vi.advanceTimersByTimeAsync(minute * 5);
 
-        expect(timer.get_seconds()).toBe(60 * 10);
+        expect(session.get_currentTimer()).toBe('pomodoro');
+        expect(timer.get_seconds()).toBe(behaviour.pomodoroDuration);
+        timer.toggleTimer();
         await vi.advanceTimersByTimeAsync(minute * 10);
-        expect(timer.get_seconds()).toBe(60 * 5);
-        await vi.advanceTimersByTimeAsync(minute * 5);
+
+        expect(session.get_currentTimer()).toBe('long_break');
+        expect(timer.get_seconds()).toBe(behaviour.longBreakDuration);
+
     });
 
     it('Get current behaviour');
 });
 
 describe('Check the timer formatter', () => {
-    it('Format with 0 hours', () => {});
+    it('Format with 0 hours' );
 });
