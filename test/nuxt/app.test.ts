@@ -22,7 +22,7 @@ describe("Mounting App in suspended mode", () => {
       `
       "<div><a href="/"> Home </a><a href="/pomodoro"> Pomodoro </a><a href="/about-us"> About Us </a>
         <h1>Pomodoro</h1>
-        <form><label for="PomodoroMinutes">Pomodoro Duration</label><br><input type="number" id="PomodoroMinutes" data-testid="pomodoroMinutesTestId" name="PomodoroMinutes"><br><label for="Small_break">Small Break Duration: </label><br><input type="number" id="Small_break"><br><label for="Long_break">Long Break Duration: </label><br><input type="number" id="Long_break"></form>
+        <form><label for="PomodoroMinutes">Pomodoro Duration</label><br><input type="number" id="PomodoroMinutes" data-testid="pomodoroMinutesTestId" name="PomodoroMinutes"><br><label for="Small_break">Small Break Duration: </label><br><input type="number" id="Small_break"><br><label for="Long_break">Long Break Duration: </label><br><input type="number" id="Long_break"></form><button>dev</button>
         <div class="c100 p34 center"><svg width="240" height="240" viewBox="0 0 120 120">
             <g>
               <circle cx="60" cy="60" r="50" fill="none" stroke="#e5e7eb" stroke-width="10"></circle>

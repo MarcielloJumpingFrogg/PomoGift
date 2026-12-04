@@ -42,8 +42,6 @@ class Sessions {
 
     nextBreak(): void {
         //TODO: need to make it repeat for bigger numbers
-		const _setNumSess = settings.get_numberOfSessions()
-		const _sessDone = this.#sessionsDone.value
         if (settings.get_numberOfSessions() <= this.#sessionsDone.value) {
             this.longBreak();
 			return
