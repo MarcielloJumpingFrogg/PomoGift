@@ -3,34 +3,32 @@ import { settings } from './settings';
 import { timer } from './timer';
 
 class Sessions {
-    #goalNumberSessions: number;
     #sessionsDone: Ref<number>;
     #currentTimer: Ref<possible_timers>;
 
     constructor() {
-        this.#goalNumberSessions = settings.get_numberOfSessions();
         this.#sessionsDone = ref<number>(0);
 
         this.#currentTimer = ref<possible_timers>('pomodoro');
     }
 
-    longBreak() {
+    longBreak(): possible_timers {
         this.#currentTimer.value = 'long_break';
         this.setTimer();
         return this.#currentTimer.value;
     }
-    smallBreak() {
+    smallBreak(): possible_timers {
         this.#currentTimer.value = 'small_break';
         this.setTimer();
         return this.#currentTimer.value;
     }
-    pomodoro() {
+    pomodoro(): possible_timers {
         this.#currentTimer.value = 'pomodoro';
         this.setTimer();
         return this.#currentTimer.value;
     }
 
-    setTimer() {
+    setTimer(): void {
         timer.set_currentTimer(this.#currentTimer.value);
     }
 
@@ -38,19 +36,28 @@ class Sessions {
         return this.#currentTimer.value;
     }
 
-    increaseDoneSessions() {
+    increaseDoneSessions(): void {
         this.#sessionsDone.value++;
     }
 
-    nextBreak() {
-		//TODO: need to make it repeat for bigger numbers
-        if (this.#goalNumberSessions <= this.#sessionsDone.value) {
+    nextBreak(): void {
+        //TODO: need to make it repeat for bigger numbers
+        if (settings.get_numberOfSessions() <= this.#sessionsDone.value) {
             this.longBreak();
         }
         this.smallBreak();
     }
 
-    nextSession() {
+    get_currentDoneSessions(): number {
+        return this.#sessionsDone.value;
+    }
+
+	reset_currentDoneSessions(): void {
+		this.#sessionsDone.value = 0
+	}
+
+
+    nextSession(): void {
         switch (this.#currentTimer.value) {
             case 'pomodoro':
                 this.increaseDoneSessions();
@@ -58,7 +65,8 @@ class Sessions {
                 break;
             case 'small_break':
             case 'long_break':
-                return this.pomodoro();
+                this.pomodoro();
+                break;
             default:
                 const _unhandled: never = this.#currentTimer.value;
                 throw new Error('_Unhandled case in nextSession', _unhandled);
