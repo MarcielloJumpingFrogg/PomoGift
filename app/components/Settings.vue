@@ -18,7 +18,7 @@ watch(defaultLongBreak, () => settings.set_longBreak(defaultLongBreak.value));
 		<br>
     <input
       type="number"
-      v-model.lazy="defaultPomodoro"
+      v-model="defaultPomodoro"
       id="PomodoroMinutes"
 			data-testid="pomodoroMinutesTestId"
       name="PomodoroMinutes"
@@ -31,7 +31,7 @@ watch(defaultLongBreak, () => settings.set_longBreak(defaultLongBreak.value));
 		<br>
     <input
       type="number"
-      v-model.lazy="defaultSmallBreak"
+      v-model="defaultSmallBreak"
       id="Small_break"
       @keyup.prevent.enter="timer.resetTimer()"
     />
@@ -41,7 +41,7 @@ watch(defaultLongBreak, () => settings.set_longBreak(defaultLongBreak.value));
 		<br>
     <input
       type="number"
-      v-model.lazy="defaultLongBreak"
+      v-model="defaultLongBreak"
       id="Long_break"
       @keyup.prevent.enter="timer.resetTimer()"
     />
