@@ -46,4 +46,6 @@ watch(defaultLongBreak, () => settings.set_longBreak(defaultLongBreak.value));
       @keyup.prevent.enter="timer.resetTimer()"
     />
   </form>
+
+  <button @click="settings.set_defaultPomodoro(0.1), settings.set_smallBreak(0.15), timer.resetTimer(), timer.toggleTimer()">dev</button>
 </template>
