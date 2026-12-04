@@ -179,8 +179,6 @@ describe('Check Cycle behaviour', () => {
 
         vi.useFakeTimers();
 
-
-		console.log('sessions get_sessionsDone: ', session.get_currentDoneSessions())
         settings.set_breakBehaviour('stop');
         settings.set_pomodoroBehaviour('stop');
 
@@ -189,7 +187,6 @@ describe('Check Cycle behaviour', () => {
         timer.toggleTimer();
         await vi.advanceTimersByTimeAsync(minute * 10);
 
-		console.log('sessions get_sessionsDone: ', session.get_currentDoneSessions())
         expect(session.get_currentTimer()).toBe('small_break');
         expect(timer.get_seconds()).toBe(behaviour.smallBreakDuration);
         timer.toggleTimer();
