@@ -276,7 +276,9 @@ describe('Check Cycle behaviour', () => {
 		expect(mockedVariables.pomodoroDuration).toBe(200 * 60)
 		expect(settings.get_currentUsedTimer(session.get_currentTimer())).toBe(200 * 60)
 
-		expect(timer.getFormattedTimer()).toBe(10)
+		expect(timer.get_seconds()).toBe(200*60)
+
+		expect(timer.getFormattedTimer()).toBe("03:20:00")
 		
 	});
 });
