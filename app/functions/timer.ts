@@ -16,7 +16,7 @@ class Timer {
         this.#currentTimer = session.get_currentTimer();
         this.#currentBehaviourForTimer = getCurrentTimerBehaviour()
         this.#initialTimer = ref<number>(
-            settings.get_currentUsedTimer(this.#currentTimer),
+            settings.get_currentUsedTimer(),
         );
 
         this.#seconds = ref<number>(this.#initialTimer.value);
@@ -43,7 +43,7 @@ class Timer {
     }
 
     resetTimer() {
-        this.#seconds.value = settings.get_currentUsedTimer(this.#currentTimer);
+        this.#seconds.value = settings.get_currentUsedTimer();
         this.#paused.value = true;
     }
 

@@ -3,6 +3,7 @@ import { timer } from '../../app/functions/timer';
 import type { possible_timers, timerBehaviour } from '../../app/types/sessions';
 import { settings } from '../../app/functions/settings';
 import { session } from '../../app/functions/sessions';
+import { timerSettings } from '../../app/functions/timerSettings';
 
 const second = 1000;
 const minute = second * 60;
@@ -130,7 +131,7 @@ describe('Check Cycle behaviour', () => {
         expect(session.get_currentTimer()).toBe(
             'small_break' as possible_timers,
         );
-        expect(settings.get_currentUsedTimer('small_break')).toBe(
+        expect(settings.get_currentUsedTimer()).toBe(
             mockedVariables.smallBreakDuration,
         );
         // 59 because it starts immediately
@@ -274,7 +275,7 @@ describe('Check Cycle behaviour', () => {
 		settings.set_defaultPomodoro(200)
 		expect(session.get_currentTimer()).toBe('pomodoro')
 		expect(mockedVariables.pomodoroDuration).toBe(200 * 60)
-		expect(settings.get_currentUsedTimer(session.get_currentTimer())).toBe(200 * 60)
+		expect(settings.get_currentUsedTimer()).toBe(200 * 60)
 
 		expect(timer.get_seconds()).toBe(200*60)
 
