@@ -76,4 +76,6 @@ class Sessions {
     }
 }
 
+console.log('what')
 export const session = Object.freeze(new Sessions());
+console.log('what2',session.get_currentTimer())

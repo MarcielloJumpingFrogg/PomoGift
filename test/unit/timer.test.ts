@@ -30,14 +30,14 @@ const mockedVariables = vi.hoisted(() => ({
 vi.mock('../../app/functions/settings', () => {
     return {
         settings: {
-            get_currentUsedTimer: vi.fn((currentActivity: possible_timers) => {
-                if (currentActivity == 'pomodoro') {
+            get_currentUsedTimer: vi.fn(() => {
+                if (session.get_currentTimer() == 'pomodoro') {
                     return mockedVariables.pomodoroDuration;
                 }
-                if (currentActivity == 'small_break') {
+                if (session.get_currentTimer() == 'small_break') {
                     return mockedVariables.smallBreakDuration;
                 }
-                if (currentActivity == 'long_break') {
+                if (session.get_currentTimer() == 'long_break') {
                     return mockedVariables.longBreakDuration;
                 }
             }), //10 minutes
@@ -101,6 +101,8 @@ describe('Check Cycle behaviour', () => {
 
         expect(session.get_currentTimer()).toBe('pomodoro');
         settings.set_pomodoroBehaviour('keep_current');
+		const t = timer.get_seconds()
+		console.log(t)
         expect(timer.get_seconds()).toBe(mockedVariables.pomodoroDuration);
         timer.toggleTimer();
 
