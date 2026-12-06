@@ -7,7 +7,7 @@ export function updateDuration(
     newDurationInMinutes: number,
 ) {
 	const newDuration = newDurationInMinutes * 60
-    timerSettings[targetTimer].set_duration(newDuration);
+    timerSettings[targetTimer]._set_duration(newDuration);
     timer.updateInitialTimer();
 }
 
@@ -15,6 +15,6 @@ export function updateBehaviour(
     targetTimer: possible_timers,
     newBehaviour: timerBehaviour,
 ) {
-    timerSettings[targetTimer].set_behaviour(newBehaviour);
+    timerSettings[targetTimer]._set_behaviour(newBehaviour);
     timer.updateBehaviour();
 }
