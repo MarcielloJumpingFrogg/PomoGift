@@ -3,7 +3,7 @@ import { ref } from 'vue';
 import { timerSettings } from './timerSettings';
 import type { Ref } from 'vue';
 import type { timerBehaviour, possible_timers } from '~/types/sessions';
-import { session } from './sessions';
+import { updateBehaviour, updateDuration } from './updateTimerSettings';
 
 export class Settings {
     #theme: possibleThemes;
@@ -28,8 +28,11 @@ export class Settings {
         return this.#timers[timer].get_duration();
     }
 
-    set_durationFromTimers(timer: possible_timers, durationInMinutes: number): void {
-        this.#timers[timer].set_duration(durationInMinutes * 60);
+    set_durationFromTimers(
+        timer: possible_timers,
+        durationInMinutes: number,
+    ): void {
+        updateDuration(timer, durationInMinutes);
     }
 
     set_defaultPomodoro(minutes: number) {
@@ -53,40 +56,37 @@ export class Settings {
         return this.get_fromTimers('long_break');
     }
 
-	set_behaviourFromTimers(timer: possible_timers ,behaviour: timerBehaviour) {
+    set_behaviourFromTimers(timer: possible_timers, behaviour: timerBehaviour) {
         if (
             behaviour == 'stop' ||
             behaviour == 'auto_next' ||
             behaviour == 'keep_current'
         ) {
-			this.#timers[timer].set_behaviour(behaviour)
+            updateBehaviour(timer, behaviour);
         }
+    }
 
-	}
-
-	get_behaviourFromTimers(timer: possible_timers):timerBehaviour {
-		return this.#timers[timer].get_behaviour()
-	}
+    get_behaviourFromTimers(timer: possible_timers): timerBehaviour {
+        return this.#timers[timer].get_behaviour();
+    }
 
     set_pomodoroBehaviour(behaviour: timerBehaviour) {
-		this.set_behaviourFromTimers('pomodoro', behaviour)
+        this.set_behaviourFromTimers('pomodoro', behaviour);
     }
     get_pomodoroBehaviour(): timerBehaviour {
-		return this.get_behaviourFromTimers('pomodoro')
+        return this.get_behaviourFromTimers('pomodoro');
     }
 
     set_breakBehaviour(behaviour: timerBehaviour) {
-		this.set_behaviourFromTimers('small_break', behaviour)
-		this.set_behaviourFromTimers('long_break', behaviour)
+        this.set_behaviourFromTimers('small_break', behaviour);
+        this.set_behaviourFromTimers('long_break', behaviour);
     }
     get_breakBehaviour(): timerBehaviour {
-		return this.get_behaviourFromTimers('small_break')
+        return this.get_behaviourFromTimers('small_break');
     }
 
-    get_currentUsedTimer(): number {
-		console.log('timer duration: ', this.#timers['pomodoro'].get_duration())
-		console.log('get_currentTimer: ', session.get_currentTimer())
-        return this.#timers[session.get_currentTimer()].get_duration();
+    get_currentUsedTimer(timer: possible_timers): number {
+        return this.#timers[timer].get_duration();
     }
 
     get_numberOfSessions() {

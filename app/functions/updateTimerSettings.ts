@@ -1,0 +1,20 @@
+import type { possible_timers, timerBehaviour } from '../types/sessions';
+import { timerSettings } from './timerSettings';
+import { timer } from './timer';
+
+export function updateDuration(
+    targetTimer: possible_timers,
+    newDurationInMinutes: number,
+) {
+	const newDuration = newDurationInMinutes * 60
+    timerSettings[targetTimer].set_duration(newDuration);
+    timer.updateInitialTimer();
+}
+
+export function updateBehaviour(
+    targetTimer: possible_timers,
+    newBehaviour: timerBehaviour,
+) {
+    timerSettings[targetTimer].set_behaviour(newBehaviour);
+    timer.updateBehaviour();
+}

@@ -34,10 +34,12 @@ const arrayOfAllTimers = <
             : 'Invalid'),
 ) => array;
 
+const minute = 60
+
 const timers = arrayOfAllTimers([
-    { name: 'pomodoro', duration: 25 },
-    { name: 'small_break', duration: 10 },
-    { name: 'long_break', duration: 15 },
+    { name: 'pomodoro', duration: minute * 25 },
+    { name: 'small_break', duration: minute * 10 },
+    { name: 'long_break', duration: minute * 15 },
 ]);
 
 const timerSettings = {} as { [k in possible_timers]: TimerSettings };

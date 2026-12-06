@@ -1,22 +1,20 @@
 import { settings } from './settings';
 import { endOfTimer } from './endOfTimer';
 import { session } from './sessions';
-import type { possible_timers, timerBehaviour } from '~/types/sessions';
+import type { timerBehaviour } from '~/types/sessions';
 import { getCurrentTimerBehaviour } from './getCurrentTimerBehaviour';
 
 class Timer {
     #seconds: globalThis.Ref<number>;
     #flagger: globalThis.Ref<number>;
     #paused: globalThis.Ref<boolean>;
-    #currentTimer: possible_timers;
     #currentBehaviourForTimer: timerBehaviour;
     #initialTimer: Ref<number>;
 
     constructor() {
-        this.#currentTimer = session.get_currentTimer();
         this.#currentBehaviourForTimer = getCurrentTimerBehaviour()
         this.#initialTimer = ref<number>(
-            settings.get_currentUsedTimer(),
+            settings.get_currentUsedTimer(session.get_currentTimer()),
         );
 
         this.#seconds = ref<number>(this.#initialTimer.value);
@@ -24,7 +22,12 @@ class Timer {
         this.#paused = ref<boolean>(true);
     }
 
-	updateCurrentBehaviourForTimer() {
+	updateInitialTimer() {
+		this.#initialTimer.value = settings.get_currentUsedTimer(session.get_currentTimer())
+		this.#seconds.value = this.#initialTimer.value
+	}
+
+	updateBehaviour() {
 		this.#currentBehaviourForTimer = getCurrentTimerBehaviour()
 	}
 
@@ -33,7 +36,6 @@ class Timer {
     }
 
     toggleTimer() {
-		this.updateCurrentBehaviourForTimer()
         if (this.#paused.value) {
             this.#paused.value = false;
             this.startTimer();
@@ -43,12 +45,11 @@ class Timer {
     }
 
     resetTimer() {
-        this.#seconds.value = settings.get_currentUsedTimer();
+        this.#seconds.value = settings.get_currentUsedTimer(session.get_currentTimer());
         this.#paused.value = true;
     }
 
     private checkTimer() {
-		this.updateCurrentBehaviourForTimer()
         if (
             this.#seconds.value > 0 ||
             this.#currentBehaviourForTimer === 'keep_current'
@@ -59,6 +60,7 @@ class Timer {
     }
 
     private async startTimer() {
+		this.updateInitialTimer()
         this.#flagger.value += 1;
         let flag = this.#flagger.value;
         while (
@@ -80,8 +82,7 @@ class Timer {
 		return this.#currentBehaviourForTimer
 	}
 
-    set_currentTimer(timer: possible_timers) {
-        this.#currentTimer = timer;
+    set_currentTimer() {
         this.resetTimer();
     }
 

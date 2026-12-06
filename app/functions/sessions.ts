@@ -29,7 +29,7 @@ class Sessions {
     }
 
     setTimer(): void {
-        timer.set_currentTimer(this.#currentTimer.value);
+        timer.set_currentTimer();
     }
 
     get_currentTimer(): possible_timers {
@@ -76,6 +76,4 @@ class Sessions {
     }
 }
 
-console.log('what')
 export const session = Object.freeze(new Sessions());
-console.log('what2',session.get_currentTimer())
