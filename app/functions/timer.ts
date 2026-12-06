@@ -1,8 +1,8 @@
-import { settings } from './settings';
 import { endOfTimer } from './endOfTimer';
 import { session } from './sessions';
 import type { timerBehaviour } from '~/types/sessions';
 import { getCurrentTimerBehaviour } from './getCurrentTimerBehaviour';
+import { timerSettings } from './timerSettings';
 
 class Timer {
     #seconds: globalThis.Ref<number>;
@@ -12,9 +12,9 @@ class Timer {
     #initialTimer: Ref<number>;
 
     constructor() {
-        this.#currentBehaviourForTimer = getCurrentTimerBehaviour()
+        this.#currentBehaviourForTimer = getCurrentTimerBehaviour();
         this.#initialTimer = ref<number>(
-            settings.get_currentUsedTimer(session.get_currentTimer()),
+            timerSettings[session.get_currentTimer()].get_duration(),
         );
 
         this.#seconds = ref<number>(this.#initialTimer.value);
@@ -22,14 +22,16 @@ class Timer {
         this.#paused = ref<boolean>(true);
     }
 
-	updateInitialTimer() {
-		this.#initialTimer.value = settings.get_currentUsedTimer(session.get_currentTimer())
-		this.#seconds.value = this.#initialTimer.value
-	}
-
-	updateBehaviour() {
+    updateInitialTimer() {
 		this.#currentBehaviourForTimer = getCurrentTimerBehaviour()
-	}
+        this.#initialTimer.value =
+            timerSettings[session.get_currentTimer()].get_duration();
+        this.#seconds.value = this.#initialTimer.value;
+    }
+
+    updateBehaviour() {
+        this.#currentBehaviourForTimer = getCurrentTimerBehaviour();
+    }
 
     get_seconds() {
         return this.#seconds.value;
@@ -45,7 +47,7 @@ class Timer {
     }
 
     resetTimer() {
-        this.#seconds.value = settings.get_currentUsedTimer(session.get_currentTimer());
+        this.#seconds.value = this.#initialTimer.value;
         this.#paused.value = true;
     }
 
@@ -60,7 +62,7 @@ class Timer {
     }
 
     private async startTimer() {
-		this.updateInitialTimer()
+        this.updateInitialTimer();
         this.#flagger.value += 1;
         let flag = this.#flagger.value;
         while (
@@ -74,16 +76,13 @@ class Timer {
             });
         }
         if (this.#seconds.value == 0) {
-            endOfTimer(this.#currentBehaviourForTimer);
+			this.#paused.value = true
+            endOfTimer();
         }
     }
 
-	get_currentBehaviourForTimer() {
-		return this.#currentBehaviourForTimer
-	}
-
-    set_currentTimer() {
-        this.resetTimer();
+    get_currentBehaviourForTimer() {
+        return this.#currentBehaviourForTimer;
     }
 
     get_remainingHours(): string {
