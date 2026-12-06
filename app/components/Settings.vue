@@ -1,15 +1,20 @@
 <script setup lang="ts">
-import { settings } from "~/functions/settings";
 import { timer } from "../functions/timer";
+import { timerSettings } from "~/functions/timerSettings";
+import { updateDuration } from "~/functions/updateTimerSettings";
+import type { possible_timers } from "~/types/sessions";
 
-const defaultPomodoro = ref<number | number>(settings.get_defaultPomodoro() / 60);
-watch(defaultPomodoro, () => settings.set_defaultPomodoro(defaultPomodoro.value));
+function getDuration(timer: possible_timers) {
+	return timerSettings[timer].get_duration() / 60
+}
+const defaultPomodoro = ref<number | number>(getDuration('pomodoro'));
+watch(defaultPomodoro, () => updateDuration('pomodoro', defaultPomodoro.value));
 
-const defaultSmallBreak = ref<number | number>(settings.get_smallBreak() / 60);
-watch(defaultSmallBreak, () => settings.set_smallBreak(defaultSmallBreak.value));
+const defaultSmallBreak = ref<number | number>(getDuration('small_break'));
+watch(defaultSmallBreak, () => updateDuration('small_break', defaultSmallBreak.value));
 
-const defaultLongBreak = ref<number | number>(settings.get_longBreak() / 60);
-watch(defaultLongBreak, () => settings.set_longBreak(defaultLongBreak.value));
+const defaultLongBreak = ref<number | number>(getDuration('long_break'));
+watch(defaultLongBreak, () => updateDuration('long_break', defaultLongBreak.value));
 </script>
 
 <template>
@@ -47,5 +52,5 @@ watch(defaultLongBreak, () => settings.set_longBreak(defaultLongBreak.value));
     />
   </form>
 
-  <button @click="settings.set_defaultPomodoro(0.1), settings.set_smallBreak(0.15), timer.resetTimer(), timer.toggleTimer()">dev</button>
+  <button @click="timerSettings.pomodoro.set_duration(0.1), timerSettings.small_break.set_duration(0.1), timer.resetTimer(), timer.toggleTimer()">dev</button>
 </template>
