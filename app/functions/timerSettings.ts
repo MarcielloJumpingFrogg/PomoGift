@@ -8,7 +8,7 @@ class TimerSettings {
         this.#behaviour = 'stop' as timerBehaviour;
     }
 
-    set_duration(newDuration: number) {
+    _set_duration(newDuration: number) {
         this.#duration = newDuration;
     }
 
@@ -16,7 +16,7 @@ class TimerSettings {
         return this.#duration;
     }
 
-    set_behaviour(newBehaviour: timerBehaviour) {
+    _set_behaviour(newBehaviour: timerBehaviour) {
         this.#behaviour = newBehaviour;
     }
 

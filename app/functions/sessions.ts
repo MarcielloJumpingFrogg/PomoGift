@@ -29,7 +29,7 @@ class Sessions {
     }
 
     setTimer(): void {
-        timer.set_currentTimer();
+        timer.updateInitialTimer();
     }
 
     get_currentTimer(): possible_timers {
