@@ -1,19 +1,18 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { timer } from '../../app/functions/timer';
-import type { possible_timers, timerBehaviour } from '../../app/types/sessions';
+import type { possible_timers } from '../../app/types/sessions';
 import { settings } from '../../app/functions/settings';
 import { session } from '../../app/functions/sessions';
+import { timerSettings } from '../../app/functions/timerSettings';
+import {
+    updateBehaviour,
+    updateDuration,
+} from '../../app/functions/updateTimerSettings';
 
 const second = 1000;
 const minute = second * 60;
 
 const mockedVariables = vi.hoisted(() => ({
-    pomodoroBehaviour: 'stop' as timerBehaviour,
-    breakBehaviour: 'stop' as timerBehaviour,
-    currentTimer: 'pomodoro' as possible_timers,
-    test_set_currentTimer: vi.fn((newTimer: possible_timers) => {
-        mockedVariables.currentTimer = newTimer;
-    }),
     numberOfSessions: 4,
     pomodoroDuration: 60 * 10,
     smallBreakDuration: 60 * 5,
@@ -21,55 +20,28 @@ const mockedVariables = vi.hoisted(() => ({
     fakeTimerPomodoro: 1000 * 60 * 10,
     fakeTimerSmallBreak: 1000 * 60 * 5,
     fakeTimerLongBreak: 1000 * 60 * 8,
-    test_set_pomodoroTimerAmount: vi.fn((newTime: number) => {
-		mockedVariables.pomodoroDuration = newTime * 60
-    }),
 }));
 
 vi.mock('../../app/functions/settings', () => {
     return {
         settings: {
-            get_currentUsedTimer: vi.fn((timer: possible_timers) => {
-                if (timer == 'pomodoro') {
-                    return mockedVariables.pomodoroDuration;
-                }
-                if (timer == 'small_break') {
-                    return mockedVariables.smallBreakDuration;
-                }
-                if (timer == 'long_break') {
-                    return mockedVariables.longBreakDuration;
-                }
-            }), //10 minutes
-            get_pomodoroBehaviour: vi.fn(() => {
-                return mockedVariables.pomodoroBehaviour;
-            }),
-            get_breakBehaviour: vi.fn(() => {
-                return mockedVariables.breakBehaviour;
-            }),
-            set_pomodoroBehaviour: vi.fn((newBehaviour: timerBehaviour) => {
-                mockedVariables.pomodoroBehaviour = newBehaviour;
-            }),
-            set_breakBehaviour: vi.fn((newBehaviour: timerBehaviour) => {
-                mockedVariables.breakBehaviour = newBehaviour;
-            }),
             set_numberOfSessions: vi.fn((numberOfSessions: number) => {
                 mockedVariables.numberOfSessions = numberOfSessions;
             }),
             get_numberOfSessions: vi.fn(() => {
                 return mockedVariables.numberOfSessions;
             }),
-			set_defaultPomodoro: vi.fn((amount: number) =>  {
-				mockedVariables.test_set_pomodoroTimerAmount(amount)
-			})
         },
     };
 });
 
 describe('Check Cycle behaviour', () => {
-	beforeEach(() => {
-		vi.useFakeTimers()
-		mockedVariables.test_set_pomodoroTimerAmount(10)
-	});
+    beforeEach(() => {
+        vi.useFakeTimers();
+        updateDuration('pomodoro', 10);
+        updateDuration('small_break', 5);
+        updateDuration('long_break', 8);
+    });
     afterEach(() => {
         vi.resetAllMocks();
         session.pomodoro();
@@ -79,6 +51,8 @@ describe('Check Cycle behaviour', () => {
     it('If Pomodoro behaviour is stop, go to the next timer and then stop', async () => {
         vi.useFakeTimers();
 
+        updateBehaviour('pomodoro', 'stop');
+        timer.updateInitialTimer();
         expect(timer.get_seconds()).toBe(mockedVariables.pomodoroDuration);
         timer.toggleTimer();
 
@@ -95,11 +69,11 @@ describe('Check Cycle behaviour', () => {
 
         expect(timer.get_seconds()).toBe(mockedVariables.smallBreakDuration);
     });
-    it('If Pomodoro behaviour is continue, Keep increasing the timer', async () => {
+    it('If Pomodoro behaviour is keep_current, Keep increasing the timer', async () => {
         vi.useFakeTimers();
 
         expect(session.get_currentTimer()).toBe('pomodoro');
-        settings.set_pomodoroBehaviour('keep_current');
+        updateBehaviour('pomodoro', 'keep_current');
         expect(timer.get_seconds()).toBe(mockedVariables.pomodoroDuration);
         timer.toggleTimer();
 
@@ -121,7 +95,7 @@ describe('Check Cycle behaviour', () => {
     it('If Pomodoro behaviour is auto_next, Switch to small break', async () => {
         vi.useFakeTimers();
 
-        settings.set_pomodoroBehaviour('auto_next' as timerBehaviour);
+        updateBehaviour('pomodoro', 'auto_next');
         expect(timer.get_seconds()).toBe(mockedVariables.pomodoroDuration);
         timer.toggleTimer();
 
@@ -130,9 +104,12 @@ describe('Check Cycle behaviour', () => {
         expect(session.get_currentTimer()).toBe(
             'small_break' as possible_timers,
         );
-        expect(settings.get_currentUsedTimer(session.get_currentTimer())).toBe(
-            mockedVariables.smallBreakDuration,
-        );
+
+        expect(
+            timerSettings[
+                session.get_currentTimer() as possible_timers
+            ].get_duration(),
+        ).toBe(mockedVariables.smallBreakDuration);
         // 59 because it starts immediately
         expect(timer.getFormattedTimer()).toBe('04:59');
     });
@@ -141,7 +118,7 @@ describe('Check Cycle behaviour', () => {
         vi.useFakeTimers();
 
         session.smallBreak();
-        settings.set_breakBehaviour('stop' as timerBehaviour);
+        updateBehaviour('small_break', 'stop');
         expect(timer.get_seconds()).toBe(mockedVariables.smallBreakDuration);
         timer.toggleTimer();
 
@@ -156,7 +133,7 @@ describe('Check Cycle behaviour', () => {
         vi.useFakeTimers();
 
         session.smallBreak();
-        settings.set_breakBehaviour('keep_current' as timerBehaviour);
+        updateBehaviour('small_break', 'keep_current');
         expect(timer.get_seconds()).toBe(60 * 5);
         timer.toggleTimer();
 
@@ -175,7 +152,7 @@ describe('Check Cycle behaviour', () => {
         vi.useFakeTimers();
 
         session.smallBreak();
-        settings.set_breakBehaviour('auto_next' as timerBehaviour);
+        updateBehaviour('small_break', 'auto_next');
         expect(timer.get_seconds()).toBe(60 * 5);
         timer.toggleTimer();
 
@@ -191,8 +168,8 @@ describe('Check Cycle behaviour', () => {
 
         vi.useFakeTimers();
 
-        settings.set_breakBehaviour('stop');
-        settings.set_pomodoroBehaviour('stop');
+        updateBehaviour('pomodoro', 'stop');
+        updateBehaviour('small_break', 'stop');
 
         async function doPomodoro() {
             expect(session.get_currentTimer()).toBe('pomodoro');
@@ -226,8 +203,8 @@ describe('Check Cycle behaviour', () => {
         vi.useFakeTimers();
         settings.set_numberOfSessions(4);
 
-        settings.set_breakBehaviour('auto_next');
-        settings.set_pomodoroBehaviour('auto_next');
+        updateBehaviour('pomodoro', 'auto_next');
+        updateBehaviour('small_break', 'auto_next');
 
         expect(session.get_currentTimer()).toBe('pomodoro');
         timer.toggleTimer();
@@ -245,8 +222,9 @@ describe('Check Cycle behaviour', () => {
         vi.useFakeTimers();
         settings.set_numberOfSessions(4);
 
-        settings.set_breakBehaviour('auto_next');
-        settings.set_pomodoroBehaviour('auto_next');
+        updateBehaviour('pomodoro', 'auto_next');
+        updateBehaviour('small_break', 'auto_next');
+        updateBehaviour('long_break', 'auto_next');
 
         expect(session.get_currentTimer()).toBe('pomodoro');
         timer.toggleTimer();
@@ -271,17 +249,19 @@ describe('Check Cycle behaviour', () => {
     });
 
     it('Really long timer', async () => {
-		settings.set_defaultPomodoro(200)
-		expect(session.get_currentTimer()).toBe('pomodoro')
-		timer.updateInitialTimer()
-		expect(mockedVariables.pomodoroDuration).toBe(200 * 60)
-		expect(settings.get_currentUsedTimer(session.get_currentTimer())).toBe(200 * 60)
+        updateDuration('pomodoro', 200);
+        expect(session.get_currentTimer()).toBe('pomodoro');
+        timer.updateInitialTimer();
+        expect(
+            timerSettings[
+                session.get_currentTimer() as possible_timers
+            ].get_duration(),
+        ).toBe(200 * 60);
 
-		expect(timer.get_seconds()).toBe(200*60)
+        expect(timer.get_seconds()).toBe(200 * 60);
 
-		expect(timer.getFormattedTimer()).toBe("03:20:00")
-		
-	});
+        expect(timer.getFormattedTimer()).toBe('03:20:00');
+    });
 });
 
 //     it('Format with 0 hours');
