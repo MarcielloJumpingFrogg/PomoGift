@@ -4,9 +4,11 @@ import { timer } from './timer';
 import { timerSettings } from './timerSettings';
 
 export function endOfTimer() {
-    const currentBehaviourForTimer:timerBehaviour =
+	const bell = new Audio("/endOfTimerSounds/bell.ogg")
+    const currentBehaviourForTimer: timerBehaviour =
         timerSettings[session.get_currentTimer()].get_behaviour();
 
+	bell.play()
     if (session.get_currentTimer() == 'pomodoro') {
         session.increaseDoneSessions();
     }
@@ -18,6 +20,6 @@ export function endOfTimer() {
         timer.updateInitialTimer();
     } else if (currentBehaviourForTimer == 'auto_next') {
         session.nextSession();
-		timer.toggleTimer();
+        timer.toggleTimer();
     }
 }

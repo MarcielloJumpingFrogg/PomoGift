@@ -1,15 +1,10 @@
 <script setup lang="ts">
-import { settings } from '~/functions/settings';
 import { timer } from '../functions/timer';
 import { timerSettings } from '~/functions/timerSettings';
 import { session } from '~/functions/sessions';
 
-const changeDefault = ref(timerSettings.pomodoro.get_duration());
 const prevdegrees = ref(0);
 
-watch(changeDefault, () => {
-	timerSettings.pomodoro.set_duration(changeDefault.value)
-});
 
 const prevDegreeComputed = computed(() => {
     return 314.16 - prevdegrees.value;
@@ -89,7 +84,7 @@ function findFontSize() {
     const width = 150; 
 	//TODO: Need to change it so it is dynamic for when the circle can change size
     const numInTimer = timer.getFormattedTimer().length;
-    const perLetter = 150 / numInTimer;
+    const perLetter = width / numInTimer;
     return perLetter;
 }
 </script>
