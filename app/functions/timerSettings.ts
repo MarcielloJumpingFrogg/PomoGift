@@ -3,9 +3,13 @@ import type { timerBehaviour, possible_timers } from '../types/sessions';
 class TimerSettings {
     #duration: number;
     #behaviour: timerBehaviour;
+	#endOfTimerSound: string;
+	#backgroundMusic: string;
     constructor(duration: number) {
         this.#duration = duration;
         this.#behaviour = 'stop' as timerBehaviour;
+		this.#endOfTimerSound = 'bell'
+		this.#backgroundMusic = ''
     }
 
     _set_duration(newDuration: number) {
@@ -23,6 +27,23 @@ class TimerSettings {
     get_behaviour() {
         return this.#behaviour;
     }
+
+	// each timer can have it's own sound when it finishes
+	_set_endOfTimerSound(newSound: string) {
+		this.#endOfTimerSound = newSound
+	}
+	get_endOfTimerSound() {
+		return this.#endOfTimerSound
+	}
+
+	// each timer can have it's own music, and it CAN change whenever we 
+	// switch timer
+	_set_backgroundMusic(newMusic: string) {
+		this.#backgroundMusic = newMusic
+	}
+	get_backgroundMusic() {
+		return this.#backgroundMusic
+	}
 }
 
 const arrayOfAllTimers = <

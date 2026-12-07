@@ -4,11 +4,9 @@ import { timer } from './timer';
 import { timerSettings } from './timerSettings';
 
 export function endOfTimer() {
-	const bell = new Audio("/endOfTimerSounds/bell.ogg")
     const currentBehaviourForTimer: timerBehaviour =
         timerSettings[session.get_currentTimer()].get_behaviour();
 
-	bell.play()
     if (session.get_currentTimer() == 'pomodoro') {
         session.increaseDoneSessions();
     }
