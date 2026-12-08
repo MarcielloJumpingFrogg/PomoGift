@@ -2,8 +2,11 @@ import type { timerBehaviour } from '~/types/sessions';
 import { session } from './sessions';
 import { timer } from './timer';
 import { timerSettings } from './timerSettings';
+import { notifyEnd } from './notifyEnd';
 
 export function endOfTimer() {
+	notifyEnd()
+
     const currentBehaviourForTimer: timerBehaviour =
         timerSettings[session.get_currentTimer()].get_behaviour();
 
