@@ -1,14 +1,14 @@
 type Success<T> = [null, T];
-type Failure<E extends { reason: string }> = [E, null];
+type Failure<E extends { type: string, reason?: Error, message?: string }> = [E, null];
 
-type Result<T, E extends { reason: string }> = Success<T> | Failure<E>;
+type Result<T, E extends { type: string, reason?: Error, message?: string  }> = Success<T> | Failure<E>;
 
 export class CatchError {
     ok<S>(data: S): Result<S, never> {
         return [null, data];
     }
 
-    err<const R extends string, E extends { reason: R }>(
+    err<const R extends string, E extends { type: R, reason?: Error, message?: string }>(
         error: E,
     ): Result<never, E> {
         return [error, null];
