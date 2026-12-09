@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const genre = ref('Lofi');
-const album = ref('1. High At The Planetarium');
-const track = ref('1. Harris Heller - Path Less Traveled.wav');
+const album = ref('High At The Planetarium');
+const track = ref('Harris Heller - Path Less Traveled.wav');
 </script>
 
 <template>
