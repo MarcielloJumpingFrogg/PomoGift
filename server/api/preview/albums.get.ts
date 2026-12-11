@@ -1,5 +1,4 @@
 import { readMusicFolder } from '#server/utils/readMusicFolder';
-import { createErrorReport } from 'nuxt/internal/dev-error';
 import { CatchError } from '~~/shared/catchError';
 
 const apiError = new CatchError();
@@ -12,11 +11,8 @@ async function getPossibleGenres(query: { genre: string }) {
         });
     }
     try {
-        const [genreError, possibleGenres] =
+        const  possibleGenres : string[] =
             await $fetch('/api/preview/genre');
-        if (genreError) {
-            return apiError.err(genreError);
-        }
         if (possibleGenres.length == 0 || possibleGenres == null) {
             return apiError.err({
                 type: 'NO_ALBUM',
@@ -48,7 +44,7 @@ async function getPossibleGenres(query: { genre: string }) {
 export default defineEventHandler(async (event) => {
     const query = getQuery<{ genre: string }>(event);
 
-    const [errorGenre, possibleGenres] = await getPossibleGenres(query);
+    const [errorGenre, _] = await getPossibleGenres(query);
 
     if (errorGenre) {
         const errorType = errorGenre.type;
@@ -112,7 +108,7 @@ export default defineEventHandler(async (event) => {
                 });
             default:
                 throw createError({
-                    status: 418,
+                    status: 500,
                     message: 'Unexpected error',
                     cause: `${errorType satisfies never}`,
                 });
