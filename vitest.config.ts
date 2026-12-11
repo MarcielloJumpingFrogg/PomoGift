@@ -7,7 +7,7 @@ export default defineConfig({
       await defineVitestProject({
         test: {
           name: "unit",
-          include: ["test/unit/*.{test,spec}.ts"],
+          include: ["test/unit/*.{test,spec}.ts", "test/unit/**/*.{test,spec}.ts"],
           environment: "node",
         },
       }),

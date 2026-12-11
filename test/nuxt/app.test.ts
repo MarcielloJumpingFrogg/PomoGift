@@ -34,6 +34,9 @@ describe("Mounting App in suspended mode", () => {
               </div>
             </foreignObject>
           </svg><button>Start</button></div>
+        <div><audio controls="">
+            <source src="/ignoreGit/Lofi/High At The Planetarium/Harris Heller - Path Less Traveled.wav" type="audio/wav">
+          </audio></div>
         <footer></footer>
       </div>"
     `,
